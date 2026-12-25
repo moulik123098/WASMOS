@@ -1,0 +1,9 @@
+build/
+*.o
+*.elf
+*.bin
+*.d
+*.dSYM/
+.DS_Store
+__pycache__/
+benchmarks/results/*.tmp
