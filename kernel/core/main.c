@@ -1,4 +1,6 @@
 #include <kernel/uart.h>
+#include <kernel/log.h>
+#include <kernel/panic.h>
 #include <kernel/shutdown.h>
 
 extern char __text_start[], __text_end[], __rodata_start[], __rodata_end[],
@@ -29,6 +31,11 @@ void kmain(void)
     print_range("stack  ", __stack_bottom, __stack_top);
     print_range("free   ", __kernel_end, __ram_end);
     uart_puts(bss_canary == 0 ? "bss: zeroed OK\n" : "bss: BAD\n");
+    kprintf("kprintf test: %d %u %x %lx %s %c %p|%05d|%%\n",
+            -42, 42u, 0xbeef, 0x123456789abcUL, "str", 'Z', (void *)__kernel_end, 42);
     uart_puts("boot complete\n");
+#ifdef TEST_PANIC
+    KASSERT(1 + 1 == 3);   /* deliberate: tests/qemu expects status 1 + message */
+#endif
     kernel_exit(0);
 }

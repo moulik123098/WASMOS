@@ -17,10 +17,8 @@ static void put_num(unsigned long v, unsigned base, int width)
         uart_putc(buf[--n]);
 }
 
-void kprintf(const char *fmt, ...)
+void kvprintf(const char *fmt, va_list ap)
 {
-    va_list ap;
-    va_start(ap, fmt);
     for (; *fmt; fmt++) {
         if (*fmt != '%') {
             if (*fmt == '\n')
@@ -57,5 +55,12 @@ void kprintf(const char *fmt, ...)
         if (!*fmt)
             break;
     }
+}
+
+void kprintf(const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    kvprintf(fmt, ap);
     va_end(ap);
 }

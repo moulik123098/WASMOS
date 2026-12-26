@@ -1,19 +1,25 @@
 #!/bin/sh
-# QEMU integration test for M1: boots the kernel, checks UART output and exit status.
-# Evidence class: [Q] bare-metal on QEMU.
-ELF=build/kernel.elf
-OUT=$(mktemp)
-./scripts/run-qemu.sh "$ELF" >"$OUT" 2>&1 &
-PID=$!
-( sleep 10; kill $PID 2>/dev/null ) & WD=$!
-wait $PID; RC=$?
-kill $WD 2>/dev/null
+# QEMU integration tests ([Q] = bare-metal kernel on QEMU virt).
+# case <elf> <expected qemu exit status> <pattern>...
 fail=0
-expect() { grep -q "$1" "$OUT" && echo "PASS: $1" || { echo "FAIL: $1"; fail=1; }; }
-expect "WasmOS booting"
-expect "bss: zeroed OK"
-expect "boot complete"
-[ "$RC" -eq 0 ] && echo "PASS: qemu exit status 0" || { echo "FAIL: qemu exit status $RC"; fail=1; }
-[ $fail -eq 0 ] || { echo "---- output ----"; cat "$OUT"; }
-rm -f "$OUT"
+run_case() {
+  elf=$1; want=$2; shift 2
+  out=$(mktemp)
+  ./scripts/run-qemu.sh "$elf" >"$out" 2>&1 </dev/null &
+  pid=$!
+  ( sleep 15; kill $pid 2>/dev/null ) 2>/dev/null & wd=$!
+  wait $pid; rc=$?
+  kill $wd 2>/dev/null; wait $wd 2>/dev/null
+  echo "== $elf"
+  [ "$rc" -eq "$want" ] && echo "PASS: exit status $want" || { echo "FAIL: exit status $rc (want $want)"; fail=1; }
+  for pat in "$@"; do
+    grep -q -- "$pat" "$out" && echo "PASS: $pat" || { echo "FAIL: $pat"; fail=1; }
+  done
+  [ $fail -eq 0 ] || cat "$out"
+  rm -f "$out"
+}
+run_case build/kernel.elf 0 "WasmOS booting" "bss: zeroed OK" \
+  "kprintf test: -42 42 beef 123456789abc str Z 0x0000000080005000|00042|%" "boot complete"
+run_case build-panic/kernel.elf 1 "KERNEL PANIC at kernel/core/main.c" \
+  "assertion failed: 1 + 1 == 3" "mcause="
 exit $fail
