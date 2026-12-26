@@ -1,5 +1,5 @@
              VMA              LMA     Size Align Out     In      Symbol
-        80000000         80000000     131a     4 .text
+        80000000         80000000     1530     4 .text
         80000000         80000000        0     1         __text_start = .
         80000000         80000000       3a     1         build-pmm/kernel/arch/riscv/entry.S.o:(.text.entry)
         80000000         80000000        0     1                 .L0 
@@ -172,220 +172,284 @@
         80000814         80000814        0     1                 .L0 
         80000814         80000814       56     1                 pmm_check
         80000828         80000828        0     1                 .L0 
-        8000086a         8000086a       4e     2         build-pmm/kernel/core/selftest.c.o:(.text)
-        8000086a         8000086a        0     1                 .L0 
-        8000086a         8000086a        0     1                 .L0 
-        8000086a         8000086a        0     1                 $xrv64i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
-        8000086a         8000086a        0     1                 .L0 
-        8000086a         8000086a       16     1                 test_report_fail
-        80000870         80000870        0     1                 .Lpcrel_hi0
-        80000878         80000878        0     1                 .L0 
-        80000880         80000880        0     1                 .L0 
-        80000880         80000880        0     1                 .L0 
-        80000880         80000880       38     1                 selftest_run
-        8000088e         8000088e        0     1                 .L0 
-        8000088e         8000088e        0     1                 .Lpcrel_hi1
-        8000089a         8000089a        0     1                 .Lpcrel_hi2
-        800008aa         800008aa        0     1                 .L0 
-        800008b8         800008b8      a62     2         build-pmm/tests/common/pmm_tests.c.o:(.text)
-        800008b8         800008b8        0     1                 .L0 
-        800008b8         800008b8        0     1                 .L0 
-        800008b8         800008b8        0     1                 $xrv64i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
-        800008b8         800008b8        0     1                 .L0 
-        800008b8         800008b8      a62     1                 pmm_run_tests
-        800008d2         800008d2        0     1                 .Lpcrel_hi0
-        800008d2         800008d2        0     1                 .L0 
-        800008f0         800008f0        0     1                 .L0 
-        800008f0         800008f0        0     1                 .Lpcrel_hi1
-        80000900         80000900        0     1                 .Lpcrel_hi6
-        80000904         80000904        0     1                 .Lpcrel_hi7
+        8000086c         8000086c       ae     4         build-pmm/kernel/arch/riscv/trap.S.o:(.text)
+        8000086c         8000086c        0     1                 .L0 
+        8000086c         8000086c        0     1                 $xrv64i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
+        8000086c         8000086c        0     1                 .L0 
+        8000086c         8000086c        0     1                 trap_entry
         8000091a         8000091a        0     1                 .L0 
-        8000091c         8000091c        0     1                 .Lpcrel_hi2
-        80000920         80000920        0     1                 .Lpcrel_hi3
-        80000928         80000928        0     1                 .Lpcrel_hi4
-        80000936         80000936        0     1                 .Lpcrel_hi5
-        80000944         80000944        0     1                 .L0 
-        8000094e         8000094e        0     1                 .L0 
-        80000960         80000960        0     1                 .L0 
-        80000988         80000988        0     1                 .L0 
-        800009b4         800009b4        0     1                 .L0 
-        800009ca         800009ca        0     1                 .L0 
-        800009d6         800009d6        0     1                 .Lpcrel_hi8
-        800009da         800009da        0     1                 .Lpcrel_hi9
-        800009f0         800009f0        0     1                 .L0 
-        80000a0c         80000a0c        0     1                 .Lpcrel_hi10
-        80000a10         80000a10        0     1                 .Lpcrel_hi11
-        80000a26         80000a26        0     1                 .L0 
-        80000a34         80000a34        0     1                 .L0 
-        80000a3e         80000a3e        0     1                 .Lpcrel_hi12
-        80000a56         80000a56        0     1                 .L0 
-        80000a62         80000a62        0     1                 .Lpcrel_hi13
-        80000a66         80000a66        0     1                 .Lpcrel_hi14
-        80000a7c         80000a7c        0     1                 .L0 
-        80000a86         80000a86        0     1                 .Lpcrel_hi15
-        80000a9e         80000a9e        0     1                 .L0 
-        80000aaa         80000aaa        0     1                 .Lpcrel_hi16
-        80000aae         80000aae        0     1                 .Lpcrel_hi17
-        80000ac4         80000ac4        0     1                 .L0 
-        80000ace         80000ace        0     1                 .Lpcrel_hi18
-        80000ae6         80000ae6        0     1                 .L0 
-        80000af2         80000af2        0     1                 .Lpcrel_hi19
-        80000af6         80000af6        0     1                 .Lpcrel_hi20
-        80000b0c         80000b0c        0     1                 .L0 
-        80000b16         80000b16        0     1                 .Lpcrel_hi21
-        80000b2e         80000b2e        0     1                 .L0 
-        80000b3a         80000b3a        0     1                 .Lpcrel_hi22
-        80000b3e         80000b3e        0     1                 .Lpcrel_hi23
-        80000b54         80000b54        0     1                 .L0 
-        80000b70         80000b70        0     1                 .Lpcrel_hi24
-        80000b74         80000b74        0     1                 .Lpcrel_hi25
-        80000b8a         80000b8a        0     1                 .L0 
-        80000baa         80000baa        0     1                 .Lpcrel_hi26
-        80000bae         80000bae        0     1                 .Lpcrel_hi27
-        80000bc4         80000bc4        0     1                 .L0 
-        80000bd4         80000bd4        0     1                 .L0 
-        80000bde         80000bde        0     1                 .Lpcrel_hi28
-        80000bf8         80000bf8        0     1                 .L0 
-        80000c04         80000c04        0     1                 .Lpcrel_hi29
-        80000c08         80000c08        0     1                 .Lpcrel_hi30
-        80000c20         80000c20        0     1                 .L0 
-        80000c2a         80000c2a        0     1                 .Lpcrel_hi31
-        80000c42         80000c42        0     1                 .L0 
-        80000c4e         80000c4e        0     1                 .Lpcrel_hi32
-        80000c52         80000c52        0     1                 .Lpcrel_hi33
-        80000c6a         80000c6a        0     1                 .L0 
-        80000c7e         80000c7e        0     1                 .L0 
-        80000c8a         80000c8a        0     1                 .Lpcrel_hi34
-        80000c8e         80000c8e        0     1                 .Lpcrel_hi35
-        80000ca6         80000ca6        0     1                 .L0 
-        80000cb0         80000cb0        0     1                 .Lpcrel_hi36
-        80000cc8         80000cc8        0     1                 .L0 
-        80000cd4         80000cd4        0     1                 .Lpcrel_hi37
-        80000cd8         80000cd8        0     1                 .Lpcrel_hi38
-        80000cf0         80000cf0        0     1                 .L0 
-        80000d04         80000d04        0     1                 .L0 
-        80000d10         80000d10        0     1                 .Lpcrel_hi39
-        80000d14         80000d14        0     1                 .Lpcrel_hi40
-        80000d2c         80000d2c        0     1                 .L0 
-        80000d3c         80000d3c        0     1                 .L0 
-        80000d3c         80000d3c        0     1                 .Lpcrel_hi41
-        80000d56         80000d56        0     1                 .L0 
-        80000d74         80000d74        0     1                 .L0 
-        80000d80         80000d80        0     1                 .Lpcrel_hi42
-        80000d84         80000d84        0     1                 .Lpcrel_hi43
-        80000d9c         80000d9c        0     1                 .L0 
-        80000da6         80000da6        0     1                 .Lpcrel_hi44
-        80000dbe         80000dbe        0     1                 .L0 
-        80000dca         80000dca        0     1                 .Lpcrel_hi45
-        80000dce         80000dce        0     1                 .Lpcrel_hi46
-        80000de6         80000de6        0     1                 .L0 
-        80000e00         80000e00        0     1                 .L0 
-        80000e10         80000e10        0     1                 .Lpcrel_hi47
-        80000e14         80000e14        0     1                 .Lpcrel_hi48
-        80000e2c         80000e2c        0     1                 .L0 
-        80000e46         80000e46        0     1                 .L0 
-        80000e52         80000e52        0     1                 .Lpcrel_hi49
-        80000e56         80000e56        0     1                 .Lpcrel_hi50
-        80000e6e         80000e6e        0     1                 .L0 
-        80000e78         80000e78        0     1                 .Lpcrel_hi51
-        80000e92         80000e92        0     1                 .L0 
-        80000e9e         80000e9e        0     1                 .Lpcrel_hi52
-        80000ea2         80000ea2        0     1                 .Lpcrel_hi53
-        80000eba         80000eba        0     1                 .L0 
-        80000ec4         80000ec4        0     1                 .Lpcrel_hi54
+        8000091a         8000091a       fe     2         build-pmm/kernel/arch/riscv/trap.c.o:(.text)
+        8000091a         8000091a        0     1                 .L0 
+        8000091a         8000091a        0     1                 .L0 
+        8000091a         8000091a        0     1                 .Lpcrel_hi0
+        8000091a         8000091a        0     1                 $xrv64i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
+        8000091a         8000091a        0     1                 .L0 
+        8000091a         8000091a        e     1                 trap_init
+        80000928         80000928        0     1                 .L0 
+        80000928         80000928        0     1                 .L0 
+        80000928         80000928        0     1                 .Lpcrel_hi1
+        80000928         80000928       14     1                 trap_expect
+        8000093c         8000093c        0     1                 .L0 
+        8000093c         8000093c        0     1                 .L0 
+        8000093c         8000093c        0     1                 .Lpcrel_hi2
+        8000093c         8000093c       1c     1                 trap_expect_hit
+        80000958         80000958        0     1                 .L0 
+        80000958         80000958        0     1                 .L0 
+        80000958         80000958       c0     1                 trap_handler
+        80000964         80000964        0     1                 .Lpcrel_hi5
+        800009c0         800009c0        0     1                 .L0 
+        800009e0         800009e0        0     1                 .Lpcrel_hi6
+        800009e4         800009e4        0     1                 .Lpcrel_hi7
+        800009fc         800009fc        0     1                 .Lpcrel_hi3
+        80000a00         80000a00        0     1                 .Lpcrel_hi4
+        80000a18         80000a18       68     2         build-pmm/kernel/arch/riscv/timer.c.o:(.text)
+        80000a18         80000a18        0     1                 .L0 
+        80000a18         80000a18        0     1                 .L0 
+        80000a18         80000a18        0     1                 $xrv64i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
+        80000a18         80000a18        0     1                 .L0 
+        80000a18         80000a18        a     1                 timer_now
+        80000a22         80000a22        0     1                 .L0 
+        80000a22         80000a22        0     1                 .L0 
+        80000a22         80000a22        0     1                 .Lpcrel_hi0
+        80000a22         80000a22        a     1                 timer_ticks
+        80000a2c         80000a2c        0     1                 .L0 
+        80000a2c         80000a2c        0     1                 .L0 
+        80000a2c         80000a2c        0     1                 .Lpcrel_hi1
+        80000a2c         80000a2c       2e     1                 timer_start_periodic
+        80000a5a         80000a5a        0     1                 .L0 
+        80000a5a         80000a5a        0     1                 .L0 
+        80000a5a         80000a5a        a     1                 timer_stop
+        80000a64         80000a64        0     1                 .L0 
+        80000a64         80000a64        0     1                 .L0 
+        80000a64         80000a64        0     1                 .Lpcrel_hi2
+        80000a64         80000a64       1c     1                 timer_on_interrupt
+        80000a80         80000a80       4e     2         build-pmm/kernel/core/selftest.c.o:(.text)
+        80000a80         80000a80        0     1                 .L0 
+        80000a80         80000a80        0     1                 .L0 
+        80000a80         80000a80        0     1                 $xrv64i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
+        80000a80         80000a80        0     1                 .L0 
+        80000a80         80000a80       16     1                 test_report_fail
+        80000a86         80000a86        0     1                 .Lpcrel_hi0
+        80000a8e         80000a8e        0     1                 .L0 
+        80000a96         80000a96        0     1                 .L0 
+        80000a96         80000a96        0     1                 .L0 
+        80000a96         80000a96       38     1                 selftest_run
+        80000aa4         80000aa4        0     1                 .L0 
+        80000aa4         80000aa4        0     1                 .Lpcrel_hi1
+        80000ab0         80000ab0        0     1                 .Lpcrel_hi2
+        80000ac0         80000ac0        0     1                 .L0 
+        80000ace         80000ace      a62     2         build-pmm/tests/common/pmm_tests.c.o:(.text)
+        80000ace         80000ace        0     1                 .L0 
+        80000ace         80000ace        0     1                 .L0 
+        80000ace         80000ace        0     1                 $xrv64i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
+        80000ace         80000ace        0     1                 .L0 
+        80000ace         80000ace      a62     1                 pmm_run_tests
+        80000ae8         80000ae8        0     1                 .Lpcrel_hi0
+        80000ae8         80000ae8        0     1                 .L0 
+        80000b06         80000b06        0     1                 .L0 
+        80000b06         80000b06        0     1                 .Lpcrel_hi1
+        80000b16         80000b16        0     1                 .Lpcrel_hi6
+        80000b1a         80000b1a        0     1                 .Lpcrel_hi7
+        80000b30         80000b30        0     1                 .L0 
+        80000b32         80000b32        0     1                 .Lpcrel_hi2
+        80000b36         80000b36        0     1                 .Lpcrel_hi3
+        80000b3e         80000b3e        0     1                 .Lpcrel_hi4
+        80000b4c         80000b4c        0     1                 .Lpcrel_hi5
+        80000b5a         80000b5a        0     1                 .L0 
+        80000b64         80000b64        0     1                 .L0 
+        80000b76         80000b76        0     1                 .L0 
+        80000b9e         80000b9e        0     1                 .L0 
+        80000bca         80000bca        0     1                 .L0 
+        80000be0         80000be0        0     1                 .L0 
+        80000bec         80000bec        0     1                 .Lpcrel_hi8
+        80000bf0         80000bf0        0     1                 .Lpcrel_hi9
+        80000c06         80000c06        0     1                 .L0 
+        80000c22         80000c22        0     1                 .Lpcrel_hi10
+        80000c26         80000c26        0     1                 .Lpcrel_hi11
+        80000c3c         80000c3c        0     1                 .L0 
+        80000c4a         80000c4a        0     1                 .L0 
+        80000c54         80000c54        0     1                 .Lpcrel_hi12
+        80000c6c         80000c6c        0     1                 .L0 
+        80000c78         80000c78        0     1                 .Lpcrel_hi13
+        80000c7c         80000c7c        0     1                 .Lpcrel_hi14
+        80000c92         80000c92        0     1                 .L0 
+        80000c9c         80000c9c        0     1                 .Lpcrel_hi15
+        80000cb4         80000cb4        0     1                 .L0 
+        80000cc0         80000cc0        0     1                 .Lpcrel_hi16
+        80000cc4         80000cc4        0     1                 .Lpcrel_hi17
+        80000cda         80000cda        0     1                 .L0 
+        80000ce4         80000ce4        0     1                 .Lpcrel_hi18
+        80000cfc         80000cfc        0     1                 .L0 
+        80000d08         80000d08        0     1                 .Lpcrel_hi19
+        80000d0c         80000d0c        0     1                 .Lpcrel_hi20
+        80000d22         80000d22        0     1                 .L0 
+        80000d2c         80000d2c        0     1                 .Lpcrel_hi21
+        80000d44         80000d44        0     1                 .L0 
+        80000d50         80000d50        0     1                 .Lpcrel_hi22
+        80000d54         80000d54        0     1                 .Lpcrel_hi23
+        80000d6a         80000d6a        0     1                 .L0 
+        80000d86         80000d86        0     1                 .Lpcrel_hi24
+        80000d8a         80000d8a        0     1                 .Lpcrel_hi25
+        80000da0         80000da0        0     1                 .L0 
+        80000dc0         80000dc0        0     1                 .Lpcrel_hi26
+        80000dc4         80000dc4        0     1                 .Lpcrel_hi27
+        80000dda         80000dda        0     1                 .L0 
+        80000dea         80000dea        0     1                 .L0 
+        80000df4         80000df4        0     1                 .Lpcrel_hi28
+        80000e0e         80000e0e        0     1                 .L0 
+        80000e1a         80000e1a        0     1                 .Lpcrel_hi29
+        80000e1e         80000e1e        0     1                 .Lpcrel_hi30
+        80000e36         80000e36        0     1                 .L0 
+        80000e40         80000e40        0     1                 .Lpcrel_hi31
+        80000e58         80000e58        0     1                 .L0 
+        80000e64         80000e64        0     1                 .Lpcrel_hi32
+        80000e68         80000e68        0     1                 .Lpcrel_hi33
+        80000e80         80000e80        0     1                 .L0 
+        80000e94         80000e94        0     1                 .L0 
+        80000ea0         80000ea0        0     1                 .Lpcrel_hi34
+        80000ea4         80000ea4        0     1                 .Lpcrel_hi35
+        80000ebc         80000ebc        0     1                 .L0 
+        80000ec6         80000ec6        0     1                 .Lpcrel_hi36
         80000ede         80000ede        0     1                 .L0 
-        80000eea         80000eea        0     1                 .Lpcrel_hi55
-        80000eee         80000eee        0     1                 .Lpcrel_hi56
+        80000eea         80000eea        0     1                 .Lpcrel_hi37
+        80000eee         80000eee        0     1                 .Lpcrel_hi38
         80000f06         80000f06        0     1                 .L0 
-        80000f10         80000f10        0     1                 .Lpcrel_hi57
-        80000f28         80000f28        0     1                 .L0 
-        80000f34         80000f34        0     1                 .Lpcrel_hi58
-        80000f38         80000f38        0     1                 .Lpcrel_hi59
-        80000f50         80000f50        0     1                 .L0 
-        80000f5a         80000f5a        0     1                 .Lpcrel_hi60
-        80000f74         80000f74        0     1                 .L0 
-        80000f80         80000f80        0     1                 .Lpcrel_hi61
-        80000f84         80000f84        0     1                 .Lpcrel_hi62
-        80000f9c         80000f9c        0     1                 .L0 
-        80000fb6         80000fb6        0     1                 .L0 
-        80000fc6         80000fc6        0     1                 .Lpcrel_hi63
-        80000fca         80000fca        0     1                 .Lpcrel_hi64
-        80000fe2         80000fe2        0     1                 .L0 
-        80000ffa         80000ffa        0     1                 .L0 
-        80001008         80001008        0     1                 .Lpcrel_hi65
-        8000100c         8000100c        0     1                 .Lpcrel_hi66
-        80001024         80001024        0     1                 .L0 
-        80001032         80001032        0     1                 .L0 
-        80001032         80001032        0     1                 .Lpcrel_hi67
-        8000104a         8000104a        0     1                 .L0 
-        8000104a         8000104a        0     1                 .Lpcrel_hi68
-        80001064         80001064        0     1                 .L0 
-        80001082         80001082        0     1                 .Lpcrel_hi69
-        80001086         80001086        0     1                 .Lpcrel_hi70
-        8000109e         8000109e        0     1                 .L0 
-        800010bc         800010bc        0     1                 .Lpcrel_hi71
-        800010c0         800010c0        0     1                 .Lpcrel_hi72
-        800010d8         800010d8        0     1                 .L0 
-        800010f4         800010f4        0     1                 .Lpcrel_hi73
-        800010f8         800010f8        0     1                 .Lpcrel_hi74
-        80001110         80001110        0     1                 .L0 
-        80001132         80001132        0     1                 .Lpcrel_hi75
-        80001136         80001136        0     1                 .Lpcrel_hi76
-        8000114e         8000114e        0     1                 .L0 
-        8000116e         8000116e        0     1                 .Lpcrel_hi77
-        80001172         80001172        0     1                 .Lpcrel_hi78
+        80000f1a         80000f1a        0     1                 .L0 
+        80000f26         80000f26        0     1                 .Lpcrel_hi39
+        80000f2a         80000f2a        0     1                 .Lpcrel_hi40
+        80000f42         80000f42        0     1                 .L0 
+        80000f52         80000f52        0     1                 .L0 
+        80000f52         80000f52        0     1                 .Lpcrel_hi41
+        80000f6c         80000f6c        0     1                 .L0 
+        80000f8a         80000f8a        0     1                 .L0 
+        80000f96         80000f96        0     1                 .Lpcrel_hi42
+        80000f9a         80000f9a        0     1                 .Lpcrel_hi43
+        80000fb2         80000fb2        0     1                 .L0 
+        80000fbc         80000fbc        0     1                 .Lpcrel_hi44
+        80000fd4         80000fd4        0     1                 .L0 
+        80000fe0         80000fe0        0     1                 .Lpcrel_hi45
+        80000fe4         80000fe4        0     1                 .Lpcrel_hi46
+        80000ffc         80000ffc        0     1                 .L0 
+        80001016         80001016        0     1                 .L0 
+        80001026         80001026        0     1                 .Lpcrel_hi47
+        8000102a         8000102a        0     1                 .Lpcrel_hi48
+        80001042         80001042        0     1                 .L0 
+        8000105c         8000105c        0     1                 .L0 
+        80001068         80001068        0     1                 .Lpcrel_hi49
+        8000106c         8000106c        0     1                 .Lpcrel_hi50
+        80001084         80001084        0     1                 .L0 
+        8000108e         8000108e        0     1                 .Lpcrel_hi51
+        800010a8         800010a8        0     1                 .L0 
+        800010b4         800010b4        0     1                 .Lpcrel_hi52
+        800010b8         800010b8        0     1                 .Lpcrel_hi53
+        800010d0         800010d0        0     1                 .L0 
+        800010da         800010da        0     1                 .Lpcrel_hi54
+        800010f4         800010f4        0     1                 .L0 
+        80001100         80001100        0     1                 .Lpcrel_hi55
+        80001104         80001104        0     1                 .Lpcrel_hi56
+        8000111c         8000111c        0     1                 .L0 
+        80001126         80001126        0     1                 .Lpcrel_hi57
+        8000113e         8000113e        0     1                 .L0 
+        8000114a         8000114a        0     1                 .Lpcrel_hi58
+        8000114e         8000114e        0     1                 .Lpcrel_hi59
+        80001166         80001166        0     1                 .L0 
+        80001170         80001170        0     1                 .Lpcrel_hi60
         8000118a         8000118a        0     1                 .L0 
-        8000119e         8000119e        0     1                 .L0 
-        800011aa         800011aa        0     1                 .Lpcrel_hi79
-        800011ae         800011ae        0     1                 .Lpcrel_hi80
-        800011c6         800011c6        0     1                 .L0 
-        800011e0         800011e0        0     1                 .L0 
-        800011f0         800011f0        0     1                 .Lpcrel_hi81
-        800011f4         800011f4        0     1                 .Lpcrel_hi82
-        8000120c         8000120c        0     1                 .L0 
-        8000121a         8000121a        0     1                 .L0 
-        8000121e         8000121e        0     1                 .Lpcrel_hi83
-        80001222         80001222        0     1                 .Lpcrel_hi84
-        8000122a         8000122a        0     1                 .Lpcrel_hi85
-        80001238         80001238        0     1                 .L0 
-        8000125a         8000125a        0     1                 .L0 
-        80001276         80001276        0     1                 .L0 
-        80001282         80001282        0     1                 .Lpcrel_hi86
-        8000129a         8000129a        0     1                 .L0 
-        800012a6         800012a6        0     1                 .Lpcrel_hi87
-        800012aa         800012aa        0     1                 .Lpcrel_hi88
-        800012c2         800012c2        0     1                 .L0 
-        800012d6         800012d6        0     1                 .L0 
-        800012e2         800012e2        0     1                 .Lpcrel_hi89
-        800012e6         800012e6        0     1                 .Lpcrel_hi90
-        800012fe         800012fe        0     1                 .L0 
-        8000131a         8000131a        0     1         __text_end = .
-        80001320         80001320      630    16 .rodata
-        80001320         80001320        0     1         __rodata_start = .
-        80001320         80001320      571     1         <internal>:(.rodata.str1.1)
-        80001898         80001898        8     8         <internal>:(.rodata.cst8)
-        800018a0         800018a0       b0     8         build-pmm/kernel/core/log.c.o:(.rodata)
-        800018a0         800018a0        0     1                 .LJTI0_0
-        800018a0         800018a0        0     1                 $d
-        80001950         80001950        0     1         __rodata_end = .
-        80001950         80001950        0    16 .data
-        80001950         80001950        0     1         __data_start = .
-        80001950         80001950        0     1         __data_end = .
-        80001950         80001950       20    16 .bss
-        80001950         80001950        0     1         __bss_start = .
-        80001950         80001950        8     8         build-pmm/kernel/core/main.c.o:(.bss)
-        80001950         80001950        8     1                 bss_canary
-        80001950         80001950        0     1                 $d
-        80001958         80001958        1     4         build-pmm/kernel/core/panic.c.o:(.bss)
-        80001958         80001958        1     1                 panicking
-        80001958         80001958        0     1                 $d
-        8000195c         8000195c        8     4         build-pmm/kernel/core/selftest.c.o:(.bss)
-        8000195c         8000195c        8     1                 .L_MergedGlobals
-        8000195c         8000195c        0     1                 $d
-        8000195c         8000195c        4     1                 test_checks
-        80001960         80001960        4     1                 test_failures
-        80001964         80001964        c     1         . = ALIGN(16)
-        80001970         80001970        0     1         __bss_end = .
+        80001196         80001196        0     1                 .Lpcrel_hi61
+        8000119a         8000119a        0     1                 .Lpcrel_hi62
+        800011b2         800011b2        0     1                 .L0 
+        800011cc         800011cc        0     1                 .L0 
+        800011dc         800011dc        0     1                 .Lpcrel_hi63
+        800011e0         800011e0        0     1                 .Lpcrel_hi64
+        800011f8         800011f8        0     1                 .L0 
+        80001210         80001210        0     1                 .L0 
+        8000121e         8000121e        0     1                 .Lpcrel_hi65
+        80001222         80001222        0     1                 .Lpcrel_hi66
+        8000123a         8000123a        0     1                 .L0 
+        80001248         80001248        0     1                 .L0 
+        80001248         80001248        0     1                 .Lpcrel_hi67
+        80001260         80001260        0     1                 .L0 
+        80001260         80001260        0     1                 .Lpcrel_hi68
+        8000127a         8000127a        0     1                 .L0 
+        80001298         80001298        0     1                 .Lpcrel_hi69
+        8000129c         8000129c        0     1                 .Lpcrel_hi70
+        800012b4         800012b4        0     1                 .L0 
+        800012d2         800012d2        0     1                 .Lpcrel_hi71
+        800012d6         800012d6        0     1                 .Lpcrel_hi72
+        800012ee         800012ee        0     1                 .L0 
+        8000130a         8000130a        0     1                 .Lpcrel_hi73
+        8000130e         8000130e        0     1                 .Lpcrel_hi74
+        80001326         80001326        0     1                 .L0 
+        80001348         80001348        0     1                 .Lpcrel_hi75
+        8000134c         8000134c        0     1                 .Lpcrel_hi76
+        80001364         80001364        0     1                 .L0 
+        80001384         80001384        0     1                 .Lpcrel_hi77
+        80001388         80001388        0     1                 .Lpcrel_hi78
+        800013a0         800013a0        0     1                 .L0 
+        800013b4         800013b4        0     1                 .L0 
+        800013c0         800013c0        0     1                 .Lpcrel_hi79
+        800013c4         800013c4        0     1                 .Lpcrel_hi80
+        800013dc         800013dc        0     1                 .L0 
+        800013f6         800013f6        0     1                 .L0 
+        80001406         80001406        0     1                 .Lpcrel_hi81
+        8000140a         8000140a        0     1                 .Lpcrel_hi82
+        80001422         80001422        0     1                 .L0 
+        80001430         80001430        0     1                 .L0 
+        80001434         80001434        0     1                 .Lpcrel_hi83
+        80001438         80001438        0     1                 .Lpcrel_hi84
+        80001440         80001440        0     1                 .Lpcrel_hi85
+        8000144e         8000144e        0     1                 .L0 
+        80001470         80001470        0     1                 .L0 
+        8000148c         8000148c        0     1                 .L0 
+        80001498         80001498        0     1                 .Lpcrel_hi86
+        800014b0         800014b0        0     1                 .L0 
+        800014bc         800014bc        0     1                 .Lpcrel_hi87
+        800014c0         800014c0        0     1                 .Lpcrel_hi88
+        800014d8         800014d8        0     1                 .L0 
+        800014ec         800014ec        0     1                 .L0 
+        800014f8         800014f8        0     1                 .Lpcrel_hi89
+        800014fc         800014fc        0     1                 .Lpcrel_hi90
+        80001514         80001514        0     1                 .L0 
+        80001530         80001530        0     1         __text_end = .
+        80001530         80001530      698    16 .rodata
+        80001530         80001530        0     1         __rodata_start = .
+        80001530         80001530      5de     1         <internal>:(.rodata.str1.1)
+        80001b10         80001b10        8     8         <internal>:(.rodata.cst8)
+        80001b18         80001b18       b0     8         build-pmm/kernel/core/log.c.o:(.rodata)
+        80001b18         80001b18        0     1                 .LJTI0_0
+        80001b18         80001b18        0     1                 $d
+        80001bc8         80001bc8        0     1         __rodata_end = .
+        80001bd0         80001bd0        0    16 .data
+        80001bd0         80001bd0        0     1         __data_start = .
+        80001bd0         80001bd0        0     1         __data_end = .
+        80001bd0         80001bd0       50    16 .bss
+        80001bd0         80001bd0        0     1         __bss_start = .
+        80001bd0         80001bd0        8     8         build-pmm/kernel/core/main.c.o:(.bss)
+        80001bd0         80001bd0        8     1                 bss_canary
+        80001bd0         80001bd0        0     1                 $d
+        80001bd8         80001bd8        1     4         build-pmm/kernel/core/panic.c.o:(.bss)
+        80001bd8         80001bd8        1     1                 panicking
+        80001bd8         80001bd8        0     1                 $d
+        80001be0         80001be0       20     8         build-pmm/kernel/arch/riscv/trap.c.o:(.bss)
+        80001be0         80001be0       20     1                 .L_MergedGlobals
+        80001be0         80001be0        0     1                 $d
+        80001be0         80001be0        4     1                 expect_hit
+        80001be4         80001be4        4     1                 expecting
+        80001be8         80001be8        8     1                 expected_cause
+        80001bf0         80001bf0        8     1                 hit_mtval
+        80001bf8         80001bf8        8     1                 hit_mepc
+        80001c00         80001c00       10     8         build-pmm/kernel/arch/riscv/timer.c.o:(.bss)
+        80001c00         80001c00       10     1                 .L_MergedGlobals
+        80001c00         80001c00        0     1                 $d
+        80001c00         80001c00        8     1                 ticks
+        80001c08         80001c08        8     1                 period
+        80001c10         80001c10        8     4         build-pmm/kernel/core/selftest.c.o:(.bss)
+        80001c10         80001c10        8     1                 .L_MergedGlobals
+        80001c10         80001c10        0     1                 $d
+        80001c10         80001c10        4     1                 test_checks
+        80001c14         80001c14        4     1                 test_failures
+        80001c18         80001c18        8     1         . = ALIGN(16)
+        80001c20         80001c20        0     1         __bss_end = .
         80002000         80002000     4000  4096 .stack
         80002000         80002000        0     1         __stack_bottom = .
         80002000         80002000     4000     1         . += 16K
@@ -393,7 +457,7 @@
         80006000         80006000        0     1 . = ALIGN(4096)
         80006000         80006000        0     1 __kernel_end = .
         80006000         80006000        0     1 __ram_end = ORIGIN(RAM) + LENGTH(RAM)
-               0                0     15cf     1 .debug_info
+               0                0     18b6     1 .debug_info
                0                0       ac     1         build-pmm/kernel/arch/riscv/entry.S.o:(.debug_info)
                0                0        0     1                 .L0 
                0                0        0     1                 $d
@@ -409,11 +473,18 @@
              798              798        0     1                 $d
              8c0              8c0      1f9     1         build-pmm/kernel/core/pmm.c.o:(.debug_info)
              8c0              8c0        0     1                 $d
-             ab9              ab9       ec     1         build-pmm/kernel/core/selftest.c.o:(.debug_info)
+             ab9              ab9       9a     1         build-pmm/kernel/arch/riscv/trap.S.o:(.debug_info)
+             ab9              ab9        0     1                 .L0 
              ab9              ab9        0     1                 $d
-             ba5              ba5      a2a     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_info)
-             ba5              ba5        0     1                 $d
-               0                0      866     1 .debug_abbrev
+             b53              b53      1b6     1         build-pmm/kernel/arch/riscv/trap.c.o:(.debug_info)
+             b53              b53        0     1                 $d
+             d09              d09       97     1         build-pmm/kernel/arch/riscv/timer.c.o:(.debug_info)
+             d09              d09        0     1                 $d
+             da0              da0       ec     1         build-pmm/kernel/core/selftest.c.o:(.debug_info)
+             da0              da0        0     1                 $d
+             e8c              e8c      a2a     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_info)
+             e8c              e8c        0     1                 $d
+               0                0      a72     1 .debug_abbrev
                0                0       21     1         build-pmm/kernel/arch/riscv/entry.S.o:(.debug_abbrev)
                0                0        0     1                 .L0 
                0                0        0     1                 $d
@@ -429,14 +500,23 @@
              427              427        0     1                 $d
              533              533      10b     1         build-pmm/kernel/core/pmm.c.o:(.debug_abbrev)
              533              533        0     1                 $d
-             63e              63e       e0     1         build-pmm/kernel/core/selftest.c.o:(.debug_abbrev)
+             63e              63e       21     1         build-pmm/kernel/arch/riscv/trap.S.o:(.debug_abbrev)
+             63e              63e        0     1                 .L0 
              63e              63e        0     1                 $d
-             71e              71e      148     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_abbrev)
-             71e              71e        0     1                 $d
-               0                0       30     1 .debug_aranges
+             65f              65f      152     1         build-pmm/kernel/arch/riscv/trap.c.o:(.debug_abbrev)
+             65f              65f        0     1                 $d
+             7b1              7b1       99     1         build-pmm/kernel/arch/riscv/timer.c.o:(.debug_abbrev)
+             7b1              7b1        0     1                 $d
+             84a              84a       e0     1         build-pmm/kernel/core/selftest.c.o:(.debug_abbrev)
+             84a              84a        0     1                 $d
+             92a              92a      148     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_abbrev)
+             92a              92a        0     1                 $d
+               0                0       60     1 .debug_aranges
                0                0       30     1         build-pmm/kernel/arch/riscv/entry.S.o:(.debug_aranges)
                0                0        0     1                 $d
-               0                0      b90     1 .debug_line
+              30               30       30     1         build-pmm/kernel/arch/riscv/trap.S.o:(.debug_aranges)
+              30               30        0     1                 $d
+               0                0      e18     1 .debug_line
                0                0       4f     1         build-pmm/kernel/arch/riscv/entry.S.o:(.debug_line)
                0                0        0     1                 .Lline_table_start0
                0                0        0     1                 $d
@@ -458,15 +538,24 @@
              602              602      1ae     1         build-pmm/kernel/core/pmm.c.o:(.debug_line)
              602              602        0     1                 .Lline_table_start0
              602              602        0     1                 $d
-             7b0              7b0       91     1         build-pmm/kernel/core/selftest.c.o:(.debug_line)
+             7b0              7b0       90     1         build-pmm/kernel/arch/riscv/trap.S.o:(.debug_line)
              7b0              7b0        0     1                 .Lline_table_start0
              7b0              7b0        0     1                 $d
-             841              841      34f     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_line)
-             841              841        0     1                 .Lline_table_start0
-             841              841        0     1                 $d
-               0                0      18f     1 .debug_line_str
-               0                0      18f     1         <internal>:(.debug_line_str)
-               0                0      476     1 .debug_loclists
+             840              840      15d     1         build-pmm/kernel/arch/riscv/trap.c.o:(.debug_line)
+             840              840        0     1                 .Lline_table_start0
+             840              840        0     1                 $d
+             99d              99d       9b     1         build-pmm/kernel/arch/riscv/timer.c.o:(.debug_line)
+             99d              99d        0     1                 .Lline_table_start0
+             99d              99d        0     1                 $d
+             a38              a38       91     1         build-pmm/kernel/core/selftest.c.o:(.debug_line)
+             a38              a38        0     1                 .Lline_table_start0
+             a38              a38        0     1                 $d
+             ac9              ac9      34f     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_line)
+             ac9              ac9        0     1                 .Lline_table_start0
+             ac9              ac9        0     1                 $d
+               0                0      1ea     1 .debug_line_str
+               0                0      1ea     1         <internal>:(.debug_line_str)
+               0                0      50e     1 .debug_loclists
                0                0       1f     1         build-pmm/kernel/arch/riscv/uart.c.o:(.debug_loclists)
                0                0        0     1                 $d
                c                c        0     1                 .L0 
@@ -485,13 +574,19 @@
              28c              28c      12b     1         build-pmm/kernel/core/pmm.c.o:(.debug_loclists)
              28c              28c        0     1                 $d
              298              298        0     1                 .L0 
-             3b7              3b7       39     1         build-pmm/kernel/core/selftest.c.o:(.debug_loclists)
+             3b7              3b7       7a     1         build-pmm/kernel/arch/riscv/trap.c.o:(.debug_loclists)
              3b7              3b7        0     1                 $d
              3c3              3c3        0     1                 .L0 
-             3f0              3f0       86     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_loclists)
-             3f0              3f0        0     1                 $d
-             3fc              3fc        0     1                 .L0 
-               0                0      314     1 .debug_str_offsets
+             431              431       1e     1         build-pmm/kernel/arch/riscv/timer.c.o:(.debug_loclists)
+             431              431        0     1                 $d
+             43d              43d        0     1                 .L0 
+             44f              44f       39     1         build-pmm/kernel/core/selftest.c.o:(.debug_loclists)
+             44f              44f        0     1                 $d
+             45b              45b        0     1                 .L0 
+             488              488       86     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_loclists)
+             488              488        0     1                 $d
+             494              494        0     1                 .L0 
+               0                0      3c4     1 .debug_str_offsets
                0                0       50     1         build-pmm/kernel/arch/riscv/uart.c.o:(.debug_str_offsets)
                0                0        0     1                 $d
                8                8        0     1                 .L0 
@@ -510,15 +605,21 @@
              184              184       a0     1         build-pmm/kernel/core/pmm.c.o:(.debug_str_offsets)
              184              184        0     1                 $d
              18c              18c        0     1                 .L0 
-             224              224       44     1         build-pmm/kernel/core/selftest.c.o:(.debug_str_offsets)
+             224              224       78     1         build-pmm/kernel/arch/riscv/trap.c.o:(.debug_str_offsets)
              224              224        0     1                 $d
              22c              22c        0     1                 .L0 
-             268              268       ac     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_str_offsets)
-             268              268        0     1                 $d
-             270              270        0     1                 .L0 
-               0                0      3fb     1 .debug_str
-               0                0      3fb     1         <internal>:(.debug_str)
-               0                0      6d8     1 .debug_addr
+             29c              29c       38     1         build-pmm/kernel/arch/riscv/timer.c.o:(.debug_str_offsets)
+             29c              29c        0     1                 $d
+             2a4              2a4        0     1                 .L0 
+             2d4              2d4       44     1         build-pmm/kernel/core/selftest.c.o:(.debug_str_offsets)
+             2d4              2d4        0     1                 $d
+             2dc              2dc        0     1                 .L0 
+             318              318       ac     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_str_offsets)
+             318              318        0     1                 $d
+             320              320        0     1                 .L0 
+               0                0      542     1 .debug_str
+               0                0      542     1         <internal>:(.debug_str)
+               0                0      760     1 .debug_addr
                0                0       70     1         build-pmm/kernel/arch/riscv/uart.c.o:(.debug_addr)
                0                0        0     1                 $d
                8                8        0     1                 .L0 
@@ -537,13 +638,19 @@
              2d8              2d8       38     1         build-pmm/kernel/core/pmm.c.o:(.debug_addr)
              2d8              2d8        0     1                 $d
              2e0              2e0        0     1                 .L0 
-             310              310       48     1         build-pmm/kernel/core/selftest.c.o:(.debug_addr)
+             310              310       50     1         build-pmm/kernel/arch/riscv/trap.c.o:(.debug_addr)
              310              310        0     1                 $d
              318              318        0     1                 .L0 
-             358              358      380     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_addr)
-             358              358        0     1                 $d
-             360              360        0     1                 .L0 
-               0                0      308     8 .debug_frame
+             360              360       38     1         build-pmm/kernel/arch/riscv/timer.c.o:(.debug_addr)
+             360              360        0     1                 $d
+             368              368        0     1                 .L0 
+             398              398       48     1         build-pmm/kernel/core/selftest.c.o:(.debug_addr)
+             398              398        0     1                 $d
+             3a0              3a0        0     1                 .L0 
+             3e0              3e0      380     1         build-pmm/tests/common/pmm_tests.c.o:(.debug_addr)
+             3e0              3e0        0     1                 $d
+             3e8              3e8        0     1                 .L0 
+               0                0      428     8 .debug_frame
                0                0       78     8         build-pmm/kernel/arch/riscv/uart.c.o:(.debug_frame)
                0                0        0     1                 .L0 
                0                0        0     1                 $d
@@ -562,22 +669,31 @@
              1d8              1d8       78     8         build-pmm/kernel/core/pmm.c.o:(.debug_frame)
              1d8              1d8        0     1                 .L0 
              1d8              1d8        0     1                 $d
-             250              250       50     8         build-pmm/kernel/core/selftest.c.o:(.debug_frame)
+             250              250       90     8         build-pmm/kernel/arch/riscv/trap.c.o:(.debug_frame)
              250              250        0     1                 .L0 
              250              250        0     1                 $d
-             2a0              2a0       68     8         build-pmm/tests/common/pmm_tests.c.o:(.debug_frame)
-             2a0              2a0        0     1                 .L0 
-             2a0              2a0        0     1                 $d
-               0                0       63     1 .debug_rnglists
+             2e0              2e0       90     8         build-pmm/kernel/arch/riscv/timer.c.o:(.debug_frame)
+             2e0              2e0        0     1                 .L0 
+             2e0              2e0        0     1                 $d
+             370              370       50     8         build-pmm/kernel/core/selftest.c.o:(.debug_frame)
+             370              370        0     1                 .L0 
+             370              370        0     1                 $d
+             3c0              3c0       68     8         build-pmm/tests/common/pmm_tests.c.o:(.debug_frame)
+             3c0              3c0        0     1                 .L0 
+             3c0              3c0        0     1                 $d
+               0                0       8b     1 .debug_rnglists
                0                0       48     1         build-pmm/kernel/core/log.c.o:(.debug_rnglists)
                0                0        0     1                 $d
                c                c        0     1                 .L0 
               48               48       1b     1         build-pmm/kernel/core/pmm.c.o:(.debug_rnglists)
               48               48        0     1                 $d
               54               54        0     1                 .L0 
-               0                0     30a8     8 .symtab
-               0                0     30a8     8         <internal>:(.symtab)
+              63               63       28     1         build-pmm/kernel/arch/riscv/trap.c.o:(.debug_rnglists)
+              63               63        0     1                 $d
+              6f               6f        0     1                 .L0 
+               0                0     3a50     8 .symtab
+               0                0     3a50     8         <internal>:(.symtab)
                0                0       d7     1 .shstrtab
                0                0       d7     1         <internal>:(.shstrtab)
-               0                0     10f4     1 .strtab
-               0                0     10f4     1         <internal>:(.strtab)
+               0                0     1470     1 .strtab
+               0                0     1470     1         <internal>:(.strtab)

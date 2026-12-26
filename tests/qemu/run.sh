@@ -23,4 +23,5 @@ run_case build/kernel.elf 0 "WasmOS booting" "bss: zeroed OK" \
 run_case build-panic/kernel.elf 1 "KERNEL PANIC at kernel/core/main.c" \
   "assertion failed: 1 + 1 == 3" "mcause="
 run_case build-pmm/kernel.elf 0 "0 failures" "selftest pmm"
+run_case build-trap/kernel.elf 0 "0 failures" "selftest trap" "timer:"
 exit $fail

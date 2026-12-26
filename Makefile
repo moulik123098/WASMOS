@@ -12,15 +12,22 @@ BUILD    := build$(if $(TEST),-$(TEST))
 ARCHFLAGS := --target=riscv64-unknown-elf -march=rv64imac -mabi=lp64 -mcmodel=medany -mno-relax
 CFLAGS    := $(ARCHFLAGS) -std=c11 -O2 -g -Wall -Wextra -Werror \
              -ffreestanding -fno-builtin -fno-pic -fno-stack-protector \
-             -Ikernel/include -Itests/common $(if $(TEST),-DTEST_$(shell echo $(TEST) | tr a-z A-Z))
+             -MMD -MP -Ikernel/include -Itests/common $(if $(TEST),-DTEST_$(shell echo $(TEST) | tr a-z A-Z))
 LDFLAGS   := -nostdlib -T kernel/arch/riscv/kernel.ld -Map=$(BUILD)/kernel.map
 
 SRCS := kernel/arch/riscv/entry.S kernel/arch/riscv/uart.c \
         kernel/arch/riscv/shutdown.c kernel/core/main.c \
-        kernel/core/log.c kernel/core/panic.c kernel/core/pmm.c
+        kernel/core/log.c kernel/core/panic.c kernel/core/pmm.c \
+        kernel/arch/riscv/trap.S kernel/arch/riscv/trap.c kernel/arch/riscv/timer.c
 ifeq ($(TEST),pmm)
 SRCS += kernel/core/selftest.c tests/common/pmm_tests.c
+SELFTEST_DEFS := -DSELFTEST -DSELFTEST_FN=pmm_run_tests -DSELFTEST_NAME='"pmm"'
 endif
+ifeq ($(TEST),trap)
+SRCS += kernel/core/selftest.c tests/qemu/trap_tests.c
+SELFTEST_DEFS := -DSELFTEST -DSELFTEST_FN=trap_run_tests -DSELFTEST_NAME='"trap"'
+endif
+CFLAGS += $(SELFTEST_DEFS)
 OBJS := $(patsubst %,$(BUILD)/%.o,$(SRCS))
 
 HOSTCC ?= cc
@@ -29,7 +36,7 @@ HOSTFLAGS := -std=c11 -g -O1 -Wall -Wextra -Werror -fsanitize=address,undefined 
 .PHONY: test-host all run test-qemu check-env clean disasm
 all: $(BUILD)/kernel.elf
 
-$(BUILD)/%.o: %
+$(BUILD)/%.o: % Makefile
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
@@ -43,6 +50,7 @@ test-qemu:
 	$(MAKE) all
 	$(MAKE) all TEST=panic
 	$(MAKE) all TEST=pmm
+	$(MAKE) all TEST=trap
 	./tests/qemu/run.sh
 
 disasm: all
@@ -58,3 +66,5 @@ test-host:
 	@mkdir -p build-host
 	$(HOSTCC) $(HOSTFLAGS) tests/host/test_pmm.c tests/common/pmm_tests.c kernel/core/pmm.c -o build-host/test_pmm
 	./build-host/test_pmm
+
+-include $(OBJS:.o=.d)

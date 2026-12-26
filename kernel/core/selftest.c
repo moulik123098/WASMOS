@@ -4,7 +4,7 @@
 #include "../../tests/common/test.h"
 
 int test_checks, test_failures;
-void pmm_run_tests(void);
+void SELFTEST_FN(void);
 
 void test_report_fail(const char *file, int line, const char *expr)
 {
@@ -13,7 +13,7 @@ void test_report_fail(const char *file, int line, const char *expr)
 
 void selftest_run(void)
 {
-    pmm_run_tests();
-    kprintf("selftest pmm: %d checks, %d failures\n", test_checks, test_failures);
+    SELFTEST_FN();
+    kprintf("selftest " SELFTEST_NAME ": %d checks, %d failures\n", test_checks, test_failures);
     kernel_exit(test_failures != 0);
 }

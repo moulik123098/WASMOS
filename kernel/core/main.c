@@ -20,7 +20,7 @@ static void print_range(const char *name, char *lo, char *hi)
 /* Lives in .bss: boot code must have zeroed it, else this prints "BAD". */
 static volatile unsigned long bss_canary; /* volatile: else the compiler folds it to 0 */
 
-#ifdef TEST_PMM
+#ifdef SELFTEST
 void selftest_run(void);
 #endif
 
@@ -38,7 +38,7 @@ void kmain(void)
     kprintf("kprintf test: %d %u %x %lx %s %c %p|%05d|%%\n",
             -42, 42u, 0xbeef, 0x123456789abcUL, "str", 'Z', (void *)__kernel_end, 42);
     uart_puts("boot complete\n");
-#ifdef TEST_PMM
+#ifdef SELFTEST
     selftest_run();
 #endif
 #ifdef TEST_PANIC
