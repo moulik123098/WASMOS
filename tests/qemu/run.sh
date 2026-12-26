@@ -22,4 +22,5 @@ run_case build/kernel.elf 0 "WasmOS booting" "bss: zeroed OK" \
   "kprintf test: -42 42 beef 123456789abc str Z 0x0000000080005000|00042|%" "boot complete"
 run_case build-panic/kernel.elf 1 "KERNEL PANIC at kernel/core/main.c" \
   "assertion failed: 1 + 1 == 3" "mcause="
+run_case build-pmm/kernel.elf 0 "0 failures" "selftest pmm"
 exit $fail

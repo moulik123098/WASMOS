@@ -1,5 +1,5 @@
              VMA              LMA     Size Align Out     In      Symbol
-        80000000         80000000      764     4 .text
+        80000000         80000000      87c     4 .text
         80000000         80000000        0     1         __text_start = .
         80000000         80000000       3a     1         build-panic/kernel/arch/riscv/entry.S.o:(.text.entry)
         80000000         80000000        0     1                 .L0 
@@ -157,28 +157,45 @@
         80000746         80000746        0     1                 .L0 
         8000074a         8000074a        0     1                 .Lpcrel_hi2
         8000075a         8000075a        0     1                 .L0 
-        80000764         80000764        0     1         __text_end = .
-        80000770         80000770      1f8    16 .rodata
-        80000770         80000770        0     1         __rodata_start = .
-        80000770         80000770      139     1         <internal>:(.rodata.str1.1)
-        800008b0         800008b0        8     8         <internal>:(.rodata.cst8)
-        800008b8         800008b8       b0     8         build-panic/kernel/core/log.c.o:(.rodata)
-        800008b8         800008b8        0     1                 .LJTI0_0
-        800008b8         800008b8        0     1                 $d
-        80000968         80000968        0     1         __rodata_end = .
-        80000970         80000970        0    16 .data
-        80000970         80000970        0     1         __data_start = .
-        80000970         80000970        0     1         __data_end = .
-        80000970         80000970       10    16 .bss
-        80000970         80000970        0     1         __bss_start = .
-        80000970         80000970        8     8         build-panic/kernel/core/main.c.o:(.bss)
-        80000970         80000970        8     1                 bss_canary
-        80000970         80000970        0     1                 $d
-        80000978         80000978        1     4         build-panic/kernel/core/panic.c.o:(.bss)
-        80000978         80000978        1     1                 panicking
-        80000978         80000978        0     1                 $d
-        80000979         80000979        7     1         . = ALIGN(16)
-        80000980         80000980        0     1         __bss_end = .
+        80000764         80000764      118     2         build-panic/kernel/core/pmm.c.o:(.text)
+        80000764         80000764        0     1                 .L0 
+        80000764         80000764        0     1                 .L0 
+        80000764         80000764        0     1                 $xrv64i2p1_m2p0_a2p1_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0
+        80000764         80000764        0     1                 .L0 
+        80000764         80000764       2a     1                 pmm_init
+        8000078e         8000078e        0     1                 .L0 
+        8000078e         8000078e        0     1                 .L0 
+        8000078e         8000078e       90     1                 pmm_alloc
+        800007ca         800007ca        0     1                 .L0 
+        8000081e         8000081e        0     1                 .L0 
+        8000081e         8000081e        0     1                 .L0 
+        8000081e         8000081e        8     1                 pmm_bytes_free
+        80000826         80000826        0     1                 .L0 
+        80000826         80000826        0     1                 .L0 
+        80000826         80000826       56     1                 pmm_check
+        8000083a         8000083a        0     1                 .L0 
+        8000087c         8000087c        0     1         __text_end = .
+        80000880         80000880      1f8    16 .rodata
+        80000880         80000880        0     1         __rodata_start = .
+        80000880         80000880      139     1         <internal>:(.rodata.str1.1)
+        800009c0         800009c0        8     8         <internal>:(.rodata.cst8)
+        800009c8         800009c8       b0     8         build-panic/kernel/core/log.c.o:(.rodata)
+        800009c8         800009c8        0     1                 .LJTI0_0
+        800009c8         800009c8        0     1                 $d
+        80000a78         80000a78        0     1         __rodata_end = .
+        80000a80         80000a80        0    16 .data
+        80000a80         80000a80        0     1         __data_start = .
+        80000a80         80000a80        0     1         __data_end = .
+        80000a80         80000a80       10    16 .bss
+        80000a80         80000a80        0     1         __bss_start = .
+        80000a80         80000a80        8     8         build-panic/kernel/core/main.c.o:(.bss)
+        80000a80         80000a80        8     1                 bss_canary
+        80000a80         80000a80        0     1                 $d
+        80000a88         80000a88        1     4         build-panic/kernel/core/panic.c.o:(.bss)
+        80000a88         80000a88        1     1                 panicking
+        80000a88         80000a88        0     1                 $d
+        80000a89         80000a89        7     1         . = ALIGN(16)
+        80000a90         80000a90        0     1         __bss_end = .
         80001000         80001000     4000  4096 .stack
         80001000         80001000        0     1         __stack_bottom = .
         80001000         80001000     4000     1         . += 16K
@@ -186,7 +203,7 @@
         80005000         80005000        0     1 . = ALIGN(4096)
         80005000         80005000        0     1 __kernel_end = .
         80005000         80005000        0     1 __ram_end = ORIGIN(RAM) + LENGTH(RAM)
-               0                0      8f8     1 .debug_info
+               0                0      af1     1 .debug_info
                0                0       ac     1         build-panic/kernel/arch/riscv/entry.S.o:(.debug_info)
                0                0        0     1                 .L0 
                0                0        0     1                 $d
@@ -200,7 +217,9 @@
              4da              4da        0     1                 $d
              7d0              7d0      128     1         build-panic/kernel/core/panic.c.o:(.debug_info)
              7d0              7d0        0     1                 $d
-               0                0      533     1 .debug_abbrev
+             8f8              8f8      1f9     1         build-panic/kernel/core/pmm.c.o:(.debug_info)
+             8f8              8f8        0     1                 $d
+               0                0      63e     1 .debug_abbrev
                0                0       21     1         build-panic/kernel/arch/riscv/entry.S.o:(.debug_abbrev)
                0                0        0     1                 .L0 
                0                0        0     1                 $d
@@ -214,10 +233,12 @@
              2a6              2a6        0     1                 $d
              427              427      10c     1         build-panic/kernel/core/panic.c.o:(.debug_abbrev)
              427              427        0     1                 $d
+             533              533      10b     1         build-panic/kernel/core/pmm.c.o:(.debug_abbrev)
+             533              533        0     1                 $d
                0                0       30     1 .debug_aranges
                0                0       30     1         build-panic/kernel/arch/riscv/entry.S.o:(.debug_aranges)
                0                0        0     1                 $d
-               0                0      603     1 .debug_line
+               0                0      7b1     1 .debug_line
                0                0       4f     1         build-panic/kernel/arch/riscv/entry.S.o:(.debug_line)
                0                0        0     1                 .Lline_table_start0
                0                0        0     1                 $d
@@ -236,9 +257,12 @@
              552              552       b1     1         build-panic/kernel/core/panic.c.o:(.debug_line)
              552              552        0     1                 .Lline_table_start0
              552              552        0     1                 $d
-               0                0      118     1 .debug_line_str
-               0                0      118     1         <internal>:(.debug_line_str)
-               0                0      28c     1 .debug_loclists
+             603              603      1ae     1         build-panic/kernel/core/pmm.c.o:(.debug_line)
+             603              603        0     1                 .Lline_table_start0
+             603              603        0     1                 $d
+               0                0      14b     1 .debug_line_str
+               0                0      14b     1         <internal>:(.debug_line_str)
+               0                0      3b7     1 .debug_loclists
                0                0       1f     1         build-panic/kernel/arch/riscv/uart.c.o:(.debug_loclists)
                0                0        0     1                 $d
                c                c        0     1                 .L0 
@@ -254,7 +278,10 @@
              253              253       39     1         build-panic/kernel/core/panic.c.o:(.debug_loclists)
              253              253        0     1                 $d
              25f              25f        0     1                 .L0 
-               0                0      180     1 .debug_str_offsets
+             28c              28c      12b     1         build-panic/kernel/core/pmm.c.o:(.debug_loclists)
+             28c              28c        0     1                 $d
+             298              298        0     1                 .L0 
+               0                0      220     1 .debug_str_offsets
                0                0       50     1         build-panic/kernel/arch/riscv/uart.c.o:(.debug_str_offsets)
                0                0        0     1                 $d
                8                8        0     1                 .L0 
@@ -270,9 +297,12 @@
              130              130       50     1         build-panic/kernel/core/panic.c.o:(.debug_str_offsets)
              130              130        0     1                 $d
              138              138        0     1                 .L0 
-               0                0      207     1 .debug_str
-               0                0      207     1         <internal>:(.debug_str)
-               0                0      2e8     1 .debug_addr
+             180              180       a0     1         build-panic/kernel/core/pmm.c.o:(.debug_str_offsets)
+             180              180        0     1                 $d
+             188              188        0     1                 .L0 
+               0                0      2f6     1 .debug_str
+               0                0      2f6     1         <internal>:(.debug_str)
+               0                0      320     1 .debug_addr
                0                0       70     1         build-panic/kernel/arch/riscv/uart.c.o:(.debug_addr)
                0                0        0     1                 $d
                8                8        0     1                 .L0 
@@ -288,7 +318,10 @@
              298              298       50     1         build-panic/kernel/core/panic.c.o:(.debug_addr)
              298              298        0     1                 $d
              2a0              2a0        0     1                 .L0 
-               0                0      1d8     8 .debug_frame
+             2e8              2e8       38     1         build-panic/kernel/core/pmm.c.o:(.debug_addr)
+             2e8              2e8        0     1                 $d
+             2f0              2f0        0     1                 .L0 
+               0                0      250     8 .debug_frame
                0                0       78     8         build-panic/kernel/arch/riscv/uart.c.o:(.debug_frame)
                0                0        0     1                 .L0 
                0                0        0     1                 $d
@@ -304,13 +337,19 @@
              1a0              1a0       38     8         build-panic/kernel/core/panic.c.o:(.debug_frame)
              1a0              1a0        0     1                 .L0 
              1a0              1a0        0     1                 $d
-               0                0       48     1 .debug_rnglists
+             1d8              1d8       78     8         build-panic/kernel/core/pmm.c.o:(.debug_frame)
+             1d8              1d8        0     1                 .L0 
+             1d8              1d8        0     1                 $d
+               0                0       63     1 .debug_rnglists
                0                0       48     1         build-panic/kernel/core/log.c.o:(.debug_rnglists)
                0                0        0     1                 $d
                c                c        0     1                 .L0 
-               0                0     18c0     8 .symtab
-               0                0     18c0     8         <internal>:(.symtab)
+              48               48       1b     1         build-panic/kernel/core/pmm.c.o:(.debug_rnglists)
+              48               48        0     1                 $d
+              54               54        0     1                 .L0 
+               0                0     1bf0     8 .symtab
+               0                0     1bf0     8         <internal>:(.symtab)
                0                0       d7     1 .shstrtab
                0                0       d7     1         <internal>:(.shstrtab)
-               0                0      83e     1 .strtab
-               0                0      83e     1         <internal>:(.strtab)
+               0                0      932     1 .strtab
+               0                0      932     1         <internal>:(.strtab)

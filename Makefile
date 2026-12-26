@@ -12,15 +12,21 @@ BUILD    := build$(if $(TEST),-$(TEST))
 ARCHFLAGS := --target=riscv64-unknown-elf -march=rv64imac -mabi=lp64 -mcmodel=medany -mno-relax
 CFLAGS    := $(ARCHFLAGS) -std=c11 -O2 -g -Wall -Wextra -Werror \
              -ffreestanding -fno-builtin -fno-pic -fno-stack-protector \
-             -Ikernel/include $(if $(TEST),-DTEST_$(shell echo $(TEST) | tr a-z A-Z))
+             -Ikernel/include -Itests/common $(if $(TEST),-DTEST_$(shell echo $(TEST) | tr a-z A-Z))
 LDFLAGS   := -nostdlib -T kernel/arch/riscv/kernel.ld -Map=$(BUILD)/kernel.map
 
 SRCS := kernel/arch/riscv/entry.S kernel/arch/riscv/uart.c \
         kernel/arch/riscv/shutdown.c kernel/core/main.c \
-        kernel/core/log.c kernel/core/panic.c
+        kernel/core/log.c kernel/core/panic.c kernel/core/pmm.c
+ifeq ($(TEST),pmm)
+SRCS += kernel/core/selftest.c tests/common/pmm_tests.c
+endif
 OBJS := $(patsubst %,$(BUILD)/%.o,$(SRCS))
 
-.PHONY: all run test-qemu check-env clean disasm
+HOSTCC ?= cc
+HOSTFLAGS := -std=c11 -g -O1 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=undefined -Ikernel/include
+
+.PHONY: test-host all run test-qemu check-env clean disasm
 all: $(BUILD)/kernel.elf
 
 $(BUILD)/%.o: %
@@ -36,6 +42,7 @@ run: all
 test-qemu:
 	$(MAKE) all
 	$(MAKE) all TEST=panic
+	$(MAKE) all TEST=pmm
 	./tests/qemu/run.sh
 
 disasm: all
@@ -46,3 +53,8 @@ check-env:
 
 clean:
 	rm -rf build build-*
+
+test-host:
+	@mkdir -p build-host
+	$(HOSTCC) $(HOSTFLAGS) tests/host/test_pmm.c tests/common/pmm_tests.c kernel/core/pmm.c -o build-host/test_pmm
+	./build-host/test_pmm
